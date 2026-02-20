@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Refined -Beauty Salon-</title>
+
+	<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+
+	<style>
+		/* ===== 基本 ===== */
+		body {
+			margin: 0;
+			font-family: 'Questrial', sans-serif;
+			color: #2B2B2B;
+			background: #FFFFFF;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* ===== Hero ===== */
+		.hero {
+			position: relative;
+			width: 100%;
+			height: 80vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		/* 背景白壁 */
+		.wall {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			z-index: 1;
+
+		}
+
+		/* 画像スライダー */
+		.hero-slider {
+			position: relative;
+			width: 80%;
+			max-width: 1200px;
+			aspect-ratio: 1200/750;
+			margin: 0 auto;
+		}
+
+		.frame {
+			position: absolute;
+			top: 5%;
+			left: 5%;
+			width: 90%;
+			height: 90%;
+			overflow: hidden;
+			border: 4px solid rgba(255, 255, 255, 0.5);
+			border-radius: 8px;
+			box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+			z-index: 2;
+		}
+
+		/* オーバーレイ */
+		.frame .overlay {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(255, 255, 255, 0.6);
+			/* 白で薄くする場合 */
+			z-index: 3;
+			pointer-events: none;
+			/* 上の画像の操作を邪魔しない */
+		}
+
+		/* 画像はオーバーレイの下に置く */
+		.frame img {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			top: 0;
+			left: 0;
+			opacity: 0;
+			transform: scale(1.05);
+			transition: opacity 1.5s ease, transform 2s ease;
+			z-index: 2;
+			/* overlayより下 */
+		}
+
+		.frame img.active {
+			opacity: 1;
+			transform: scale(1);
+		}
+
+		/* ===== ロゴ ===== */
+		.logo-container {
+			position: absolute;
+			top: 45%;
+			/* 画面の真ん中表示 */
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 30px;
+			/* ここでHAIR & BEAUTYとタグラインの余白調整 */
+			z-index: 5;
+		}
+
+		.logo-main {
+			font-size: 3rem;
+			letter-spacing: 6px;
+			color: #4D4D4F;
+		}
+
+		.logo-sub {
+			font-size: 1rem;
+			letter-spacing: 4px;
+			color: gray;
+		}
+
+		.tagline {
+			font-size: 1.2rem;
+			letter-spacing: 2px;
+			color: #4D4D4F;
+			opacity: 0.8;
+		}
+
+		/* ===== ナビ ===== */
+		nav {
+			position: absolute;
+			top: 20px;
+			right: 10vw;
+			z-index: 5;
+		}
+
+		nav a {
+			margin-left: 20px;
+		}
+
+		/* ===== Services ===== */
+		.services {
+			display: flex;
+			justify-content: center;
+			gap: 60px;
+			padding: 80px 10vw;
+		}
+
+		.service-menu {
+			text-align: center;
+		}
+
+		.service-menu img {
+			border-radius: 50%;
+			width: 150px;
+			height: 150px;
+			transition: transform 0.3s;
+			cursor: pointer;
+		}
+
+		.service-menu img:hover {
+			transform: scale(1.1);
+		}
+
+		.service-menu span {
+			display: block;
+			margin-top: 15px;
+			letter-spacing: 2px;
+		}
+
+		/* ===== Footer ===== */
+		footer {
+			display: flex;
+			justify-content: center;
+			gap: 120px;
+			padding: 50px 10vw;
+		}
+
+		/* ===== Sticky Button ===== */
+		.sticky-btn {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: #BCAAA4;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: #fff;
+			font-weight: bold;
+			cursor: pointer;
+			transition: width 0.3s;
+		}
+
+		.sticky-btn:hover {
+			width: 140px;
+			border-radius: 30px;
+		}
+
+		.sticky-btn span {
+			display: none;
+			margin-left: 10px;
+		}
+
+		.sticky-btn:hover span {
+			display: inline;
+		}
+	</style>
+</head>
+
+<body>
+
+	<section class="hero">
+
+		<div class="hero-slider">
+			<img src="img/whitewall.png" class="wall">
+
+			<div class="frame">
+				<div class="overlay"></div> <!-- ←追加 -->
+				<img src="img/tennai.png" class="active">
+				<img src="img/shanpoo.png">
+				<img src="img/tennai2.png">
+				<img src="img/dry.png">
+				<img src="img/bed.png">
+			</div>
+
+			<!-- ロゴをスライダー内に入れる -->
+			<div class="logo-container">
+				<span class="logo-main">REFINED</span>
+				<span class="logo-sub">HAIR &amp; BEAUTY</span>
+				<div class="tagline">ととのう時間を、あなたへ</div>
+			</div>
+		</div>
+
+
+
+	</section>
+
+	<section class="services" id="services">
+		<div class="service-menu">
+			<img src="img/item.png">
+			<span>HAIRCUTS</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/color.png">
+			<span>COLOR</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/nail2.png">
+			<span>NAILS</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/bottle.png">
+			<span>HomeCare</span>
+		</div>
+	</section>
+
+	<footer id="contact">
+		<div>
+			<h3>Visit</h3>
+			<p>大津市浜大津123<br>Beauty Bld 2F</p>
+		</div>
+		<div>
+			<h3>Hours</h3>
+			<p>Mon-Sat 10:00-19:00</p>
+		</div>
+		<div>
+			<h3>Connect</h3>
+			<p>077-521-1234</p>
+			<p>info@salon.com</p>
+		</div>
+		<div>
+			<h3>Instagram</h3>
+			<p></p>
+		</div>
+
+	</footer>
+
+	<div class="sticky-btn">
+		Book <span>Appointment</span>
+	</div>
+
+	<script>
+		const heroImages = document.querySelectorAll('.frame img');
+		let current = 0;
+
+		setInterval(() => {
+			heroImages[current].classList.remove('active');
+			current = (current + 1) % heroImages.length;
+			heroImages[current].classList.add('active');
+		}, 4000);
+	</script>
+
+</body>
+
+</html>

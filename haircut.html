@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Refined Beauty Salon</title>
+	<!-- 英語用 Questrial と 日本語用 Noto Sans JP を併用 -->
+	<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+
+	<style>
+		/* ===== 基本スタイル ===== */
+		body {
+			margin: 0;
+			font-family: 'Noto Sans JP', 'Questrial', sans-serif;
+			color: #2B2B2B;
+			background-color: #FFFFFF;
+		}
+
+		h1,
+		h2,
+		h3 {
+			font-family: 'Didot', serif;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+
+		/* ===== Services Carousel ===== */
+		.services {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			padding: 80px 10vw;
+			gap: 60px;
+			cursor: pointer;
+		}
+
+		.service-menu {
+			flex: 0 0 auto;
+			text-align: center;
+		}
+
+		.service-menu img {
+			border-radius: 50%;
+			width: 150px;
+			height: 150px;
+			transition: transform 0.3s;
+		}
+
+		.service-menu img:hover {
+			transform: scale(1.1);
+		}
+
+		.service-menu span {
+			display: block;
+			margin-top: 15px;
+			letter-spacing: 2px;
+		}
+
+
+
+		/* ===== Pricing Table ===== */
+		.pricing {
+			display: flex;
+			justify-content: space-between;
+			padding: 50px 10vw;
+		}
+
+		.column {
+			width: 45%;
+		}
+
+		.column h2 {
+			margin-bottom: 20px;
+		}
+
+		.column .item {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 10px;
+			border-bottom: 1px dotted #BCAAA4;
+			padding-bottom: 5px;
+		}
+
+		.column .item img {
+			width: 300px;
+			/* 横幅を調整 */
+			height: 400px;
+			/* 高さも同じ比率で調整 */
+			object-fit: cover;
+			/* 枠に合わせて切り抜き */
+			border-radius: 8px;
+			/* 角丸にしたい場合 */
+		}
+
+		.yen {
+			font-family: Noto Sans JP;
+		}
+
+		/* ===== Footer ===== */
+		footer {
+			display: flex;
+			justify-content: center;
+			gap: 120px;
+			padding: 50px 10vw;
+		}
+	</style>
+</head>
+
+<body>
+
+
+	<!-- Services -->
+	<section class="services" id="services">
+		<div class="service-menu">
+			<img src="img/item.png" alt="ヘアカットアイテム">
+			<span>HAIRCUTS</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/color.png" alt="ヘアカラー">
+			<span>COLOR</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/nail2.png" alt="ネイル">
+			<span>NAILS</span>
+		</div>
+		<div class="service-menu">
+			<img src="img/bottle.png" alt="ヘアケア">
+			<span>HomeCare</span>
+		</div>
+	</section>
+
+
+
+	<!-- Price Table -->
+	<section class="pricing">
+
+		<div class="column">
+			<h2>スタイリスト</h2>
+			<div class="item">
+				<span class="stylist-name">山本　美湖</span>
+				<p class="stylist-desc">
+					お客様のライフスタイルに沿ったご提案をさせていただきます。
+				</p>
+				<img class="stylist-photo" src="img/stylist1.png">
+			</div>
+			<div class="item">
+				<span class="stylist-name">大津　洋</span>
+				<p class="stylist-desc">
+					お客様のライフスタイルに沿ったご提案をさせていただきます。
+				</p>
+				<img class="stylist-photo" src="img/stylist2.png">
+			</div>
+
+		</div>
+		<div class="column">
+			<h2>基本メニュー</h2>
+			<div class="item"><span>カット</span><span class="yen">&#165;5,000</span></div>
+			<div class="item"><span>パーマ</span><span class="yen">&#165;7,000</span></div>
+			<div class="item"><span>ストレートパーマ</span><span class="yen">&#165;12,000</span></div>
+			<div class="item"><span>縮毛矯正</span><span class="yen">&#165;15,000</span></div>
+			<div class="item"><span>トリートメント</span><span class="yen">&#165;2,000</span></div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer id="contact">
+		<div>
+			<h3>Visit</h3>
+			<p>大津市浜大津123<br>Beauty Bld 2F</p>
+		</div>
+		<div>
+			<h3>Hours</h3>
+			<p>Mon-Sat 10:00-19:00</p>
+		</div>
+		<div>
+			<h3>Connect</h3>
+			<p>077-521-1234</p>
+			<p>info@salon.com</p>
+		</div>
+		<div>
+			<h3>Instagram</h3>
+			<p></p>
+		</div>
+
+	</footer>
+
+
+
+</body>
+
+</html>
